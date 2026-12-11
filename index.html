@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>麦克风放音工具 · 下载</title>
+<meta name="description" content="麦克风放音工具（B站MC小游戏 / CCB）官方下载页：最新 100.10.8 Alpha 安装包、全部历史版本与升级包。">
+<style>
+  :root{
+    --ink:#101114;--ink-2:#4a4f57;--ink-3:#8b9098;
+    --line:#e8e9ec;--bg:#fff;--bg-2:#f6f7f9;
+    --accent:#2f6fed;--accent-soft:#eef3ff;--radius:14px;--max:1060px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  .nav-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .brand .sub{font-weight:400;color:var(--ink-3);font-size:13px}
+  .nav-links{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--ink-2)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500}
+  .nav-cta:hover{opacity:.85}
+
+  header.hero{padding:84px 0 60px}
+  .tag{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:500}
+  h1{margin-top:22px;font-size:clamp(32px,5vw,56px);line-height:1.14;letter-spacing:-.03em;font-weight:700}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{margin-top:20px;max-width:620px;font-size:17px;color:var(--ink-2)}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;font-size:15px;font-weight:500;transition:transform .16s,box-shadow .16s,background .16s}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,17,20,.18)}
+  .btn-ghost{background:var(--bg-2)}
+  .btn-ghost:hover{background:#eef0f3}
+  .meta{display:flex;flex-wrap:wrap;gap:36px;margin-top:52px;padding-top:26px;border-top:1px solid var(--line)}
+  .meta-item{display:flex;flex-direction:column;gap:3px}
+  .meta-item .k{font-size:12px;color:var(--ink-3);letter-spacing:.06em}
+  .meta-item .v{font-size:16px;font-weight:500}
+
+  section{padding:62px 0;border-top:1px solid var(--line)}
+  .sec-head{margin-bottom:32px}
+  .sec-head h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;font-weight:700}
+  .sec-head p{margin-top:8px;color:var(--ink-2);font-size:15px}
+
+  .change-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .change{border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .change .num{font-size:25px;font-weight:700;letter-spacing:-.02em}
+  .change .num span{color:var(--ink-3);font-weight:400;font-size:15px}
+  .change .arrow{color:var(--accent);margin:0 6px}
+  .change .t{margin-top:10px;font-weight:500}
+  .change .d{margin-top:6px;font-size:14px;color:var(--ink-2)}
+
+  .dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .dl{border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:6px;transition:border-color .18s,box-shadow .18s}
+  .dl:hover{border-color:#d3d6db;box-shadow:0 8px 26px rgba(16,17,20,.06)}
+  .dl.is-new{border-color:var(--accent)}
+  .dl .ver{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .pill{font-size:11px;font-weight:500;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff}
+  .pill.gray{background:#eceef1;color:var(--ink-2)}
+  .dl .note{font-size:14px;color:var(--ink-2);min-height:44px}
+  .dl .row{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+  .dl .size{font-size:13px;color:var(--ink-3)}
+  .dl .get{font-size:14px;font-weight:500;color:var(--accent)}
+  .dl .get:hover{text-decoration:underline}
+  .tip{margin-top:18px;font-size:13px;color:var(--ink-3);background:var(--bg-2);border-radius:10px;padding:12px 16px}
+
+  .tbl-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-weight:500;font-size:12px;letter-spacing:.06em;color:var(--ink-3);background:var(--bg-2);padding:12px 16px;white-space:nowrap}
+  td{padding:13px 16px;border-top:1px solid var(--line);vertical-align:middle}
+  tbody tr:hover{background:#fafbfc}
+  td.v{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.t{color:var(--ink-2);white-space:nowrap}
+  td.s{color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+  td.d{color:var(--ink-2);font-size:13px}
+  td.go{text-align:right;white-space:nowrap}
+  td.go a{color:var(--accent);font-weight:500}
+  td.go a:hover{text-decoration:underline}
+  .badge{font-size:10px;padding:1px 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:1px}
+  .rowhead td{background:#fff;font-weight:500;color:var(--ink-3);font-size:12px;letter-spacing:.08em;padding-top:22px}
+
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px 32px}
+  .feat-item h3{font-size:16px;font-weight:600;margin-bottom:6px}
+  .feat-item p{font-size:14px;color:var(--ink-2)}
+  .feat-item .bar{width:26px;height:3px;border-radius:2px;background:var(--accent);margin-bottom:14px}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+  .step .idx{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}
+  .step h3{font-size:16px;font-weight:600;margin:8px 0 6px}
+  .step p{font-size:14px;color:var(--ink-2)}
+
+  .help-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;background:var(--bg-2)}
+  .help-card h3{font-size:18px;font-weight:700}
+  .help-card p{font-size:14px;color:var(--ink-2);margin-top:4px}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 56px}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;color:var(--ink-3)}
+  .foot .links{display:flex;gap:18px}
+
+  @media (max-width:720px){
+    .nav-links{display:none}
+    header.hero{padding:56px 0 44px}
+    .meta{gap:22px}
+    .tbl-wrap{overflow-x:auto}
+    table{min-width:660px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand"><span class="dot"></span><span>麦克风放音工具</span><span class="sub">B站MC小游戏</span></div>
+    <div class="nav-links">
+      <a href="#update">本次更新</a>
+      <a href="#download">下载</a>
+      <a href="#versions">全部版本</a>
+      <a href="help.html">帮助文档</a>
+    </div>
+    <a class="nav-cta" href="#download">获取安装包</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag"><span>100.10.8 Alpha</span><span>·</span><span>卡顿修复版</span></div>
+    <h1>把电脑里的声音，<br><em>送进麦克风</em>。</h1>
+    <p class="lead">
+      在游戏里、会议里，让对方听到你电脑里的音频，同时保持自己的麦克风正常说话。
+      不用装虚拟声卡，装完就能用。
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EgMdbo0MWolWVgxamOocDARXnQg"><span>下载 100.10.8 安装包</span><span>↓</span></a>
+      <a class="btn btn-ghost" href="help.html"><span>看帮助文档</span></a>
+    </div>
+    <div class="meta">
+      <div class="meta-item"><span class="k">当前版本</span><span class="v">100.10.8</span></div>
+      <div class="meta-item"><span class="k">安装包</span><span class="v">10.48 MB</span></div>
+      <div class="meta-item"><span class="k">系统</span><span class="v">Windows 10 / 11</span></div>
+      <div class="meta-item"><span class="k">安装方式</span><span class="v">免管理员</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="update">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>这一版只干一件事：让它不卡</h2>
+      <p>上一版开着「动态玻璃」时，界面每秒会有 4 次、每次约 0.1 秒的假死。根因是每换一帧背景，整块窗口连同按钮、日志框、列表一起重画。</p>
+    </div>
+    <div class="change-grid">
+      <div class="change"><div class="num">40.4%<span class="arrow">→</span>3~4%</div><div class="t">动态玻璃占用</div><div class="d">改成编译好的绘制器贴图，只重画背景本身，帧按窗口实际尺寸预生成。</div></div>
+      <div class="change"><div class="num">10.4%<span class="arrow">→</span>4.3%</div><div class="t">鼠标凹陷占用</div><div class="d">光标一停下就直接跳过，不再每 40 毫秒算一遍窗口坐标。</div></div>
+      <div class="change"><div class="num">0<span> 次/秒</span></div><div class="t">空闲空转</div><div class="d">不放音、不开混入时主循环直接返回；日志改为攒起来批量刷新。</div></div>
+      <div class="change"><div class="num">2.8<span> 秒</span></div><div class="t">启动到出界面</div><div class="d">同时修掉了启动器的隐藏窗口参数——之前会导致双击后主界面不显示。</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>下载</h2>
+      <p>全部为 Alpha 版本：v1.0 到 v100.10.8 都属于内测阶段，装新不装旧。</p>
+    </div>
+    <div class="dl-grid">
+      <div class="dl is-new">
+        <div class="ver"><span>100.10.8</span><span class="pill">最新</span></div>
+        <div class="note">卡顿修复版。动态玻璃与鼠标凹陷几乎不再占 CPU，界面不再间歇性无响应。</div>
+        <div class="row"><span class="size">EXE 安装包 · 10.48 MB</span><a class="get" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EgMdbo0MWolWVgxamOocDARXnQg">下载 ↓</a></div>
+      </div>
+      <div class="dl">
+        <div class="ver"><span>100.10.7</span><span class="pill gray">上一版</span></div>
+        <div class="note">功能最全但带卡顿问题的一版，仅用于回退对照。</div>
+        <div class="row"><span class="size">EXE 安装包 · 10.48 MB</span><a class="get" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UYIZbnVhMoEUGhx4nFrcGSbCnMd">下载 ↓</a></div>
+      </div>
+      <div class="dl">
+        <div class="ver"><span>5.1.2</span><span class="pill gray">历史版</span></div>
+        <div class="note">轻量分支，只保留放音、切麦、热键这些基础功能。</div>
+        <div class="row"><span class="size">EXE 安装包 · 10.48 MB</span><a class="get" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Hhecbysv1oBX4KxuOGfcV6zDnIg">下载 ↓</a></div>
+      </div>
+    </div>
+    <div class="tip">安装包没做代码签名，首次运行如果被 Windows SmartScreen 拦下，点「更多信息 → 仍要运行」即可。</div>
+  </div>
+</section>
+
+<section id="versions">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>全部版本</h2>
+      <p>17 个版本全在这里：3 个 EXE 安装包 + 14 个 .abc 升级包。升级包在程序里点右上角「升级…」选中即可，不是增量补丁，每个都是完整程序。</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>版本</th><th>类型</th><th>体积</th><th>说明</th><th></th></tr></thead>
+        <tbody>
+          <tr class="rowhead"><td colspan="5">EXE 安装包 · 双击图形向导安装</td></tr>
+          <tr><td class="v">100.10.8<span class="badge">最新</span></td><td class="t">EXE</td><td class="s">10.48 MB</td><td class="d">卡顿修复版</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EgMdbo0MWolWVgxamOocDARXnQg">下载 ↓</a></td></tr>
+          <tr><td class="v">100.10.7</td><td class="t">EXE</td><td class="s">10.48 MB</td><td class="d">含卡顿问题，仅用于回退</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UYIZbnVhMoEUGhx4nFrcGSbCnMd">下载 ↓</a></td></tr>
+          <tr><td class="v">5.1.2</td><td class="t">EXE</td><td class="s">10.48 MB</td><td class="d">轻量分支安装包</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Hhecbysv1oBX4KxuOGfcV6zDnIg">下载 ↓</a></td></tr>
+
+          <tr class="rowhead"><td colspan="5">.abc 升级包 · 程序内「升级…」使用</td></tr>
+          <tr><td class="v">100.10.8<span class="badge">最新</span></td><td class="t">.abc</td><td class="s">3.04 MB</td><td class="d">与最新安装包同内容</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Bb5EbTS8voGp70x8Efpc3hoGnmg">下载 ↓</a></td></tr>
+          <tr><td class="v">5.1.2</td><td class="t">.abc</td><td class="s">3.03 MB</td><td class="d">轻量分支，卡顿问题已修</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KlNrb2tQloobFfxp5wecjRpznSl">下载 ↓</a></td></tr>
+          <tr><td class="v">5.0.1</td><td class="t">.abc</td><td class="s">561 KB</td><td class="d">分级前的最后一版</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ChalbBHcmoCjqzxo1OucuUNWn3c">下载 ↓</a></td></tr>
+          <tr><td class="v">3.5.0</td><td class="t">.abc</td><td class="s">559 KB</td><td class="d">存档</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JkmNbyOHrovJgYx992dcyLJWnQ2">下载 ↓</a></td></tr>
+          <tr><td class="v">3.4.0</td><td class="t">.abc</td><td class="s">557 KB</td><td class="d">账号与同步</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QwkEbdelJofmOKx0aWccLAmFngU">下载 ↓</a></td></tr>
+          <tr><td class="v">3.3.0</td><td class="t">.abc</td><td class="s">528 KB</td><td class="d">音乐功能</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IFEtb1L3Noct3Kxkc5vcTUfJnfh">下载 ↓</a></td></tr>
+          <tr><td class="v">3.2.0</td><td class="t">.abc</td><td class="s">506 KB</td><td class="d">赞助窗口</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GPD9b9BjZo49I5xO6a1cEku4nIf">下载 ↓</a></td></tr>
+          <tr><td class="v">3.1.0</td><td class="t">.abc</td><td class="s">274 KB</td><td class="d">凹陷效果</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UCjLbhNFlo9gXaxWC6IcyfcInbd">下载 ↓</a></td></tr>
+          <tr><td class="v">3.0.0</td><td class="t">.abc</td><td class="s">264 KB</td><td class="d">新版主界面</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RFgdbMeodoVA5RxyOgvcgKYVnGh">下载 ↓</a></td></tr>
+          <tr><td class="v">2.0.0</td><td class="t">.abc</td><td class="s">231 KB</td><td class="d">存档</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EYQ5bOCgJo0LMpxcpkLcEWVlnXe">下载 ↓</a></td></tr>
+          <tr><td class="v">1.5.3</td><td class="t">.abc</td><td class="s">224 KB</td><td class="d">存档</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Xbjib9WGwoNX06xooJOcDaMJnsf">下载 ↓</a></td></tr>
+          <tr><td class="v">1.5.0</td><td class="t">.abc</td><td class="s">156 KB</td><td class="d">存档</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SZGobF4F4owFgvxQnq6cZjfcnEd">下载 ↓</a></td></tr>
+          <tr><td class="v">1.4.0</td><td class="t">.abc</td><td class="s">139 KB</td><td class="d">存档</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X5rfbP1lXoi9InxkOsWcmyIynDd">下载 ↓</a></td></tr>
+          <tr><td class="v">1.3.1</td><td class="t">.abc</td><td class="s">156 KB</td><td class="d">最早的存档</td><td class="go"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HaoubKjbAon2pDxmbGCci9sun9b">下载 ↓</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip">想要一次性拿走全部升级包的清单与校验值？<a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O5YibVifpoLqwQxsIQucTYWMnyc" style="color:var(--accent)">下载版本清单.txt</a>。</div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head"><h2>它能做什么</h2><p>所有功能都在一个窗口里，没有隐藏菜单。</p></div>
+    <div class="feat">
+      <div class="feat-item"><div class="bar"></div><h3>放给对方听</h3><p>音频走声卡，对方那头听到的是你电脑里的声音，不是手机外放那种糊音。</p></div>
+      <div class="feat-item"><div class="bar"></div><h3>随时切回真麦克风</h3><p>一键在「混音」和「真麦克风」之间切换，不用去系统设置里翻。</p></div>
+      <div class="feat-item"><div class="bar"></div><h3>后台热键</h3><p>Ctrl+Alt+1 播放 / 停止，Ctrl+Alt+2 切回麦克风，窗口在后台也生效。</p></div>
+      <div class="feat-item"><div class="bar"></div><h3>设备自检</h3><p>自动识别全部录音设备，检查立体声混音与默认设备，缺什么直接告诉你。</p></div>
+      <div class="feat-item"><div class="bar"></div><h3>独立音乐条</h3><p>底部音乐条单独播放，不碰录音设备，和放音功能互不干扰。</p></div>
+      <div class="feat-item"><div class="bar"></div><h3>动态玻璃与凹陷反馈</h3><p>高级版专属的界面质感：移动的光影、跟随光标的凹陷。这一版把它们压到几乎不耗资源。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="sec-head"><h2>装起来三步</h2><p>安装包会把程序连同使用说明、升级包一起铺成一个文件夹，之后直接点启动程序就行。</p></div>
+    <div class="steps">
+      <div class="step"><div class="idx">STEP 01</div><h3>双击安装包</h3><p>进入图形向导，选一个安装目录，默认装在用户目录下，不需要管理员权限。</p></div>
+      <div class="step"><div class="idx">STEP 02</div><h3>等进度条走完</h3><p>程序、说明、升级包会一起铺到同一个文件夹里，并建好开始菜单快捷方式。</p></div>
+      <div class="step"><div class="idx">STEP 03</div><h3>打开就能用</h3><p>首次启动会自检声卡与设备，日志里会写清楚当前状态。卸载在系统的应用列表里。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="help-entry">
+  <div class="wrap">
+    <div class="help-card">
+      <div>
+        <h3>帮助文档</h3>
+        <p>原理、第一次使用、快捷键、转发设置、升级与回退、常见问题，都写在一页里。</p>
+      </div>
+      <a class="btn btn-primary" href="help.html">打开帮助文档 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>麦克风放音工具 · B站MC小游戏 / CCB　|　v1.0 ~ v100.10.8 均为 Alpha</div>
+    <div class="links">
+      <a href="#download">下载</a>
+      <a href="#versions">全部版本</a>
+      <a href="help.html">帮助文档</a>
+      <a href="https://github.com/bcolnmo/new-uhni" target="_blank" rel="noopener">GitHub 仓库</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var nav = document.querySelector('nav');
+    function onScroll() {
+      nav.style.boxShadow = window.scrollY > 8
+        ? '0 1px 0 rgba(16,17,20,.04), 0 8px 24px rgba(16,17,20,.04)'
+        : 'none';
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+</body>
+</html>

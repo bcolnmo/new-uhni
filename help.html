@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帮助文档 · 麦克风放音工具</title>
+<meta name="description" content="麦克风放音工具使用说明：原理、首次使用、快捷键、转发、升级与常见问题。">
+<style>
+  :root{
+    --ink:#101114;--ink-2:#4a4f57;--ink-3:#8b9098;
+    --line:#e8e9ec;--bg:#fff;--bg-2:#f6f7f9;
+    --accent:#2f6fed;--accent-soft:#eef3ff;--radius:14px;--max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  .nav-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .brand .sub{font-weight:400;color:var(--ink-3);font-size:13px}
+  .nav-links{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--ink-2)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500}
+
+  header.head{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+  .tag{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:500}
+  h1{margin-top:20px;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;line-height:1.2;font-weight:700}
+  .sub{margin-top:14px;max-width:680px;color:var(--ink-2);font-size:16px}
+
+  .layout{display:grid;grid-template-columns:220px 1fr;gap:56px;padding:48px 0 80px}
+  aside{position:sticky;top:84px;align-self:start;font-size:14px}
+  aside .h{font-size:12px;letter-spacing:.08em;color:var(--ink-3);margin-bottom:12px}
+  aside ol{list-style:none;display:flex;flex-direction:column;gap:9px}
+  aside a{color:var(--ink-2);display:block;padding-left:10px;border-left:2px solid transparent;line-height:1.5}
+  aside a:hover{color:var(--ink);border-left-color:var(--line)}
+
+  article section{padding:0 0 44px;margin-bottom:44px;border-bottom:1px solid var(--line)}
+  article section:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .no{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}
+  h2{font-size:23px;letter-spacing:-.02em;margin:8px 0 14px;font-weight:700}
+  h3{font-size:16px;margin:22px 0 8px;font-weight:600}
+  p{color:var(--ink-2);font-size:15px;margin-bottom:12px}
+  p strong{color:var(--ink);font-weight:600}
+  ul,ol{color:var(--ink-2);font-size:15px;margin:0 0 14px 20px}
+  li{margin-bottom:8px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+  .box{border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;background:var(--bg-2);font-size:14px;color:var(--ink-2);margin:16px 0}
+  .box strong{color:var(--ink)}
+  .box.warn{background:#fff8f1;border-color:#f6ddc4}
+  .box.ok{background:#f2f9f4;border-color:#d5e9dc}
+  .status{display:grid;gap:10px;margin:16px 0 18px}
+  .status .r{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+  .status .n{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
+  .status .n i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .g i{background:#2fa96b}.o i{background:#e08a2e}.r2 i{background:#d64545}
+  .status .d{color:var(--ink-2)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+  th{text-align:left;font-size:12px;letter-spacing:.06em;color:var(--ink-3);font-weight:500;padding:8px 12px;border-bottom:1px solid var(--line)}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink-2)}
+  td:first-child{white-space:nowrap}
+  footer{border-top:1px solid var(--line);padding:34px 0 56px}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;color:var(--ink-3)}
+  .foot .links{display:flex;gap:18px}
+
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;gap:20px;padding:28px 0 64px}
+    aside{position:static;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+    aside ol{flex-direction:row;flex-wrap:wrap;gap:8px 16px}
+    aside a{padding-left:0;border-left:0}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand"><span class="dot"></span><span>麦克风放音工具</span><span class="sub">B站MC小游戏</span></div>
+    <div class="nav-links">
+      <a href="index.html">下载页</a>
+      <a href="index.html#versions">全部版本</a>
+      <a href="https://github.com/bcolnmo/new-uhni" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <a class="nav-cta" href="index.html#download">下载安装包</a>
+  </div>
+</nav>
+
+<header class="head">
+  <div class="wrap">
+    <div class="tag"><span>帮助文档</span><span>·</span><span>100.10.8 Alpha</span></div>
+    <h1>麦克风放音工具 · 使用说明</h1>
+    <p class="sub">从“为什么它能让对方听到我电脑的声音”，到“对方听不见怎么办”，这一页按你会遇到的顺序写下来。遇到没写到的，先看主窗口的日志区。</p>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <aside>
+    <div class="h">目录</div>
+    <ol>
+      <li><a href="#s1">1 · 原理</a></li>
+      <li><a href="#s2">2 · 第一次用</a></li>
+      <li><a href="#s3">3 · 日常放音</a></li>
+      <li><a href="#s4">4 · 快捷键</a></li>
+      <li><a href="#s5">5 · 转发给某个软件</a></li>
+      <li><a href="#s6">6 · 混入真麦克风</a></li>
+      <li><a href="#s7">7 · 音频处理</a></li>
+      <li><a href="#s8">8 · 界面与设置</a></li>
+      <li><a href="#s9">9 · 账号与高级版</a></li>
+      <li><a href="#s10">10 · 播放音乐</a></li>
+      <li><a href="#s11">11 · 升级与回退</a></li>
+      <li><a href="#s12">12 · 常见问题</a></li>
+      <li><a href="#s13">13 · 文件与卸载</a></li>
+      <li><a href="#s14">14 · 版权</a></li>
+    </ol>
+  </aside>
+
+  <article>
+
+  <section id="s1">
+    <div class="no">01</div>
+    <h2>原理：不装驱动，靠系统自带的“立体声混音”</h2>
+    <p>本工具把录好的音频通过系统自带的 <strong>立体声混音（Stereo Mix）</strong> 冒充成麦克风，所以语音软件（QQ 语音 / 微信 / Discord / 腾讯会议 / 游戏语音）会把这段声音当成你在说话。</p>
+    <p>全程不装驱动、不装虚拟声卡、不新增任何设备条目。代价是：它只能录到<strong>同一块声卡</strong>播出来的声音，所以用 USB 耳机时要注意，第 12 节有展开。</p>
+  </section>
+
+  <section id="s2">
+    <div class="no">02</div>
+    <h2>第一次用：先看主窗口顶部状态条</h2>
+    <p>启动后不用急着放音，先看最上面那行状态。它决定你能不能直接用。</p>
+    <div class="status">
+      <div class="r g"><span class="n"><i></i>已就绪</span><span class="d">绿色。可以用，直接跳到下一节。</span></div>
+      <div class="r o"><span class="n"><i></i>混音存在但不可用</span><span class="d">橙色。点「打开录制设置」→「打开 Windows 录音面板」→ 列表空白处右键 → 勾「显示禁用的设备」→ 右键「立体声混音」→ 启用，再回本工具点「重新检测」。</span></div>
+      <div class="r r2"><span class="n"><i></i>未发现立体声混音</span><span class="d">红色。这台电脑的声卡驱动不提供混音。这是 Windows 的硬限制：不装驱动或虚拟声卡，就没有任何程序能把声音灌进麦克风，不是本工具的 bug。</span></div>
+    </div>
+    <div class="box">每次启动也会自动处理一次：默认录音设备不是立体声混音就改过去；混音被禁用就尝试启用（可能需要一次 UAC）。系统里根本没有这个设备时不会乱动，只在日志里说明。</div>
+  </section>
+
+  <section id="s3">
+    <div class="no">03</div>
+    <h2>日常放音：三步就完事</h2>
+    <ol>
+      <li><strong>添加音频</strong>，在左栏列表里单击选中一条。</li>
+      <li>点<strong>「放给对方听」</strong>：自动把录音设备切到立体声混音并开始播放。</li>
+      <li>播完自动切回真麦克风；中途想自己说话，点<strong>「切回真麦克风」</strong> 或按 <code>Ctrl+Alt+2</code>。</li>
+    </ol>
+    <p>只想自己确认一下文件内容，用<strong>「只在自己音箱试听」</strong>：不占麦克风，只有你听得到。</p>
+    <div class="box warn"><strong>语音软件里请把“输入设备”设为“默认设备”。</strong>如果它写死了某个麦克风，“切了没效果”就是这里的原因。</div>
+  </section>
+
+  <section id="s4">
+    <div class="no">04</div>
+    <h2>快捷键</h2>
+    <table>
+      <thead><tr><th>按键</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>Ctrl+Alt+1</code></td><td>播放 / 停止（窗口在后台也生效）</td></tr>
+        <tr><td><code>Ctrl+Alt+2</code></td><td>切回真麦克风</td></tr>
+        <tr><td><code>空格</code></td><td>暂停 / 继续</td></tr>
+        <tr><td><code>←</code> / <code>→</code></td><td>快退 / 快进 5 秒</td></tr>
+      </tbody>
+    </table>
+    <p>音频栏底部有进度条，可以直接拖着跳；两边是 −5s / +5s 按钮。</p>
+  </section>
+
+  <section id="s5">
+    <div class="no">05</div>
+    <h2>右栏：把声音转发给某个软件</h2>
+    <p>左栏是“要放什么”，右栏是“谁能听到”。点<strong>「选择软件…」</strong>，窗口里可以按住 Ctrl 多选，点「加入右栏」就成。</p>
+    <p>列表里找不到的，勾<strong>「显示后台进程」</strong>，或者直接在「进程名」里填（如 <code>cloudmusic</code>、<code>chrome</code>、<code>potplayer</code>）再点「手动加入」。</p>
+    <p>右栏右键菜单：开始转发 / 停止转发 / 移除所选软件 / 清空右栏。“开始转发”会把默认录音设备切到立体声混音，之后这个软件放什么，对方就听什么；想停就点「停止转发」，麦克风立刻还给真麦克风。</p>
+    <div class="box warn"><strong>必须说清楚的限制：</strong>不装虚拟声卡时，混音抓的是整机输出，不是单独一个软件。转发期间别的软件出声，对方一样会听到。要只留它一个，就把别的软件先关掉，或者在系统音量合成器里把它们的音量拉到 0——工具不会去改别的程序的音量。</div>
+    <p>这条记录不占用设备、不锁文件，关掉工具自动恢复真麦克风。</p>
+  </section>
+
+  <section id="s6">
+    <div class="no">06</div>
+    <h2>混入真麦克风：说话和音乐同时送</h2>
+    <p>默认只能二选一：要么送音乐，要么用真麦克风。勾上日志上方的<strong>「混入真麦克风」</strong>，两者会合成一路一起送出去。</p>
+    <p>做法是用系统自带的波形接口，把选择的麦克风实时灌进当前播出设备，再由立体声混音一起当成麦克风送出去。整条链子只用 Windows 自带组件，不装驱动、不加设备条目。</p>
+    <ul>
+      <li>勾上后，通话软件里的麦克风仍然是「立体声混音」或「默认设备」，不用改。</li>
+      <li>代价：这一路里既有音乐也有你的说话声，你自己听（耳机插主板孔 / 音箱）时会听到自己的声音，属于正常现象。</li>
+      <li>音乐太响压住说话：把「放音音量」往下拉。</li>
+      <li>不勾 = 完全恢复原来的行为，只送音乐。</li>
+    </ul>
+  </section>
+
+  <section id="s7">
+    <div class="no">07</div>
+    <h2>音频处理：转格式、另存、加密包</h2>
+    <h3>格式转换</h3>
+    <p>「格式转换…」把任意格式转成 MP3，存到你要的文件夹，<strong>不会</strong>加进播放列表。</p>
+    <h3>右键菜单</h3>
+    <ul>
+      <li>「另存为 MP3」：转成 MP3 并自动加入列表。</li>
+      <li>「另存为原文件」：原样复制一份到别处，不进列表。</li>
+      <li>「更多设置」→「导出音乐」：把列表里的音乐打成一个加密包（<code>.fpd</code>）。</li>
+      <li>「导入音乐」：选回那个 <code>.fpd</code>，解密后解到指定文件夹并自动加进列表。</li>
+    </ul>
+    <h3>播放顺序</h3>
+    <p>左侧工具栏<strong>「顺序播放」</strong>：勾上 = 一条放完自动接列表下一条（到末尾停）；不勾 = 只放当前这一条。勾了「放完后循环播放」时，永远只循环当前这条，与顺序播放无关。</p>
+  </section>
+
+  <section id="s8">
+    <div class="no">08</div>
+    <h2>界面与设置</h2>
+    <p>右下角「设置」里能改的东西：</p>
+    <ul>
+      <li><strong>界面材质</strong>：液态 / 动态 / 磨砂 / 平滑。其中动态玻璃属于高级版。</li>
+      <li><strong>明暗配色</strong>：浅色 / 深色。</li>
+      <li><strong>鼠标跟随凹陷</strong>：鼠标扫到哪里，那块就轻轻凹下去，移开回弹凸起；浮层是点击穿透的，按钮照常能点。嫌晃眼就关掉。</li>
+      <li><strong>启动提示开关</strong>：启动时是否弹说明。</li>
+    </ul>
+    <p>日志上方还有两个勾选框：</p>
+    <ul>
+      <li><strong>记住上次设置</strong>：沿用这次的音量、循环播放、放完自动切回真麦克风、顺序播放。不勾就每次启动都是出厂默认值。音频文件本来就不会被保存。</li>
+      <li><strong>启动用旧版界面</strong>：勾上则每次启动固定旧版（Windows 原生样式）。这一项和上面那个开关互不影响。</li>
+    </ul>
+    <div class="box">这两项存在注册表 <code>HKCU\Software\B站MC小游戏\MicPlayer</code>，不生成任何配置文件。</div>
+  </section>
+
+  <section id="s9">
+    <div class="no">09</div>
+    <h2>账号、高级版与赞助</h2>
+    <h3>普通版能干什么</h3>
+    <p>免费。放音、转发、多软件接收、曲库、日志、设置导出都能用。</p>
+    <h3>高级版多了什么</h3>
+    <ul>
+      <li>汽水音乐入口</li>
+      <li>玻璃背景材质（动态玻璃）</li>
+      <li>鼠标跟随凹陷</li>
+      <li>右侧「选版本…」与右上角「回最新」</li>
+    </ul>
+    <p>高级版靠赞助获得：拿到代码后在「赞助」窗口点<strong>「我有高级版代码」</strong>输入即可，或者更新时选「高级版」并填代码。</p>
+    <h3>账号</h3>
+    <p>右上角「登录 / 账号」是本地账号（用户名 + 密码，支持多账号，每个账号各自记住自己的界面和设置），另外可以设置导出成加密包；服务器同步入口需要在「服务器」栏填上你自己的地址才能用。</p>
+    <p>「扫码登录」的码只能由服务器签发：填了自己的服务器地址就用服务端返回的码，没填就用「打开豆包官方登录页」，那扇窗口里的码是官方服务器现场签发的真码（本程序不生成、不复制、不改动）。</p>
+    <h3>赞助</h3>
+    <p>微信 / 支付宝收款码按原图像素显示，想请杯水就扫一下，不扫也完全不影响使用。</p>
+  </section>
+
+  <section id="s10">
+    <div class="no">10</div>
+    <h2>播放音乐：和放音完全独立</h2>
+    <p>主界面右侧第二行「播放音乐」，点一下底部滑出音乐条。这条链<strong>不占麦克风</strong>，也不会被当成麦克风声音——自己听歌用。</p>
+    <ul>
+      <li>条上「汽水音乐」用独立窗口打开汽水官方页，手机抖音扫码登录后就能听（高级版）。</li>
+      <li>「曲库」窗口可以放本地音乐文件。</li>
+    </ul>
+  </section>
+
+  <section id="s11">
+    <div class="no">11</div>
+    <h2>升级与回退</h2>
+    <h3>用 .abc 升级</h3>
+    <p>右上角<strong>「升级…」</strong>，选一个 <code>.abc</code> 升级包，会显示进度和速度（本地包看磁盘速度，网盘包看网速），覆盖当前程序文件后自动重启到新版本。</p>
+    <p>升级包就是同版本的新程序本体，只改了扩展名，里面必须有程序主体标记 <code>#PS_BODY#</code>。所以每个 .abc 都是<strong>完整程序</strong>，不是增量补丁。</p>
+    <div class="box">覆盖失败（BAT 正被 cmd 占用）时会自动安排“退出后再替换并重启”，不用手动处理。</div>
+    <h3>高级版：选版本 / 回最新</h3>
+    <p>高级版右侧多出「选版本…」：12 个历史版本内嵌在程序里，选一个就自动装；右上角「回最新」回到最后一次更新的版本。普通版没有这两个入口。</p>
+    <h3>重置并恢复</h3>
+    <p>「关于」→「重置并恢复…」干两件事：清空全部设置；把程序文件换回最初下载的那个版本，然后自动重开。前提是文件夹里有「&lt;程序名&gt;_原始版本.bat」这份底稿——第一次运行时会自动留一份，之后不会覆盖。</p>
+    <p>「关于」→「另存为…」则是把当前程序复制成一份新文件，自己起名、自己选文件夹，用来备份或分发都行。本程序不会自己往文件夹里塞文件，要备份、另存、导出包都会先问你一句。</p>
+  </section>
+
+  <section id="s12">
+    <div class="no">12</div>
+    <h2>常见问题</h2>
+
+    <h3>对方听不见</h3>
+    <ol>
+      <li><strong>播放设备不是同一块声卡。</strong>立体声混音只录得到同一块声卡播出来的声音。用 USB 蓝牙耳机当播放设备时，混音录到的是一片安静。程序在开始放音前会检查，发现不匹配就弹窗问要不要临时把播放设备切到「扬声器 (Realtek...)」，点「是」对方就能听到；想自己也能听见，把耳机插到主板 / 机箱的耳机孔。</li>
+      <li><strong>混音被静音或音量为 0。</strong>程序每回放音前都会检查，静音或低于 80% 会自动调到 85%。</li>
+      <li><strong>语音软件里麦克风没选「默认设备」或「立体声混音」。</strong></li>
+    </ol>
+
+    <h3>对方听到回声</h3>
+    <p>对方的声音也是从你音箱出来的，混音会把他说的也带回去。放录音时让他闭麦，或者把播放音量调小。</p>
+
+    <h3>听不清 / 断断续续</h3>
+    <p>多半是语音软件的噪音抑制把录音当噪声处理了。去 Discord / 腾讯会议里把「噪音抑制」「自动增益」「降噪」关掉。</p>
+
+    <h3>界面卡顿、经常无响应</h3>
+    <p>100.10.8 已经修掉：开着「动态玻璃」时空闲占用从 40.4% 降到 3~4%，鼠标凹陷从 10.4% 降到 4.3%，不再每秒多次假死。如果还卡，先把设置里的材质换成「平滑」或「液态」对比一下，再把日志发给作者。</p>
+
+    <h3>双击后主界面不出现</h3>
+    <p>100.10.8 已修（启动器的隐藏窗口参数）。如果用的是更早的安装包，装新版即可。</p>
+
+    <h3>首次运行被 SmartScreen 拦住</h3>
+    <p>安装包没有代码签名，点「更多信息 → 仍要运行」。</p>
+
+    <h3>放音时我自己说话对方听不到</h3>
+    <p>正常：麦克风已被混音顶替。要么先点「切回真麦克风」说完再放，要么勾上「混入真麦克风」。</p>
+  </section>
+
+  <section id="s13">
+    <div class="no">13</div>
+    <h2>文件与卸载</h2>
+    <ul>
+      <li>默认安装路径：<code>%LOCALAPPDATA%\B站MC小游戏\MicPlayer</code>，免管理员。</li>
+      <li>设置位置：注册表 <code>HKCU\Software\B站MC小游戏\MicPlayer</code>（值：<code>mat</code> 材质、<code>dark</code> 明暗、<code>dent</code> 凹陷）。</li>
+      <li>账号：<code>HKCU\Software\B站MC小游戏\MicPlayer\Acc</code>。</li>
+      <li>解密文件：<code>C:\TNT\解密文件.txt</code>。加密音乐包和加密升级包都靠它，没丢就一直在，丢了打不开旧包。</li>
+      <li>卸载：系统的应用列表里找「麦克风放音工具」，或卸载键 <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\B站MC小游戏.MicPlayer</code>。</li>
+    </ul>
+    <p>左侧工具栏最下面的「ACE反作弊限制服务」只是启动同目录或 <code>E:\</code> 下的 <code>ACE反作弊限制服务.exe</code>，不接管它的进程，也不改它的设置。</p>
+  </section>
+
+  <section id="s14">
+    <div class="no">14</div>
+    <h2>版本与版权</h2>
+    <p>当前版本 <strong>100.10.8 Alpha</strong>。v1.0 到 v100.10.8 全部属于 Alpha（内测）阶段，功能与界面仍可能调整，遇到问题请把运行日志发给作者。</p>
+    <p>制作：B站MC小游戏　公司：CCB<br>本软件由 B站MC小游戏 制作，请不要私自转发。版权归 B站MC小游戏（CCB）所有。</p>
+  </section>
+
+  </article>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <div>麦克风放音工具 · B站MC小游戏 / CCB　|　v1.0 ~ v100.10.8 均为 Alpha</div>
+    <div class="links">
+      <a href="index.html">下载页</a>
+      <a href="index.html#versions">全部版本</a>
+      <a href="https://github.com/bcolnmo/new-uhni" target="_blank" rel="noopener">GitHub 仓库</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
